@@ -11,9 +11,6 @@ const Dashboard = async() => {
         <div className="text-[24px] font-semibold">
             Welcome, {session?.user?.name}
         </div>
-        <div className="break-all">
-          {session?.accessToken}
-        </div>
     </div>
   )
 }
