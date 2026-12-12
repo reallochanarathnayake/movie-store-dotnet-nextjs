@@ -2,6 +2,7 @@
 using MovieStore.Domain.Entities.Actors;
 using MovieStore.Domain.Entities.Common;
 using MovieStore.Domain.Entities.Users;
+using MovieStore.Domain.Rules.Movies;
 
 namespace MovieStore.Domain.Entities.Movies
 {
@@ -24,10 +25,13 @@ namespace MovieStore.Domain.Entities.Movies
         private readonly List<MovieActor> _actors = [];
         public IReadOnlyCollection<MovieActor> Actors => _actors.AsReadOnly();
 
+        private Movie() {}
 
         // Domain Methods
         public static Movie Create(CreateMovieInput request)
         {
+            MovieRules.ValidateCreation(request);
+
             return new Movie
             {
                 Title = request.Title,
@@ -42,11 +46,15 @@ namespace MovieStore.Domain.Entities.Movies
 
         public void Publish()
         {
+            MovieRules.ValidatePublish(this);
+
             IsPublished = true;
         }
 
         public void UnPublish()
         {
+            MovieRules.ValidateUnpublish(this);
+
             IsPublished = false;
         }
     }
