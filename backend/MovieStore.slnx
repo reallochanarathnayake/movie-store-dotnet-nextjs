@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/API/">
+    <Project Path="src/MovieStore.Api/MovieStore.Api.csproj" Id="9ad6d99d-b34f-4864-8869-f28544049118" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="src/MovieStore.Application/MovieStore.Application.csproj" Id="27af62da-8df4-470c-99ee-93864cfc5007" />
+    <Project Path="src/MovieStore.Domain/MovieStore.Domain.csproj" Id="e84cbaf1-7ee7-483e-92e1-ce6868d6a152" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/MovieStore.Persistence/MovieStore.Persistence.csproj" Id="7bb8cbce-6c9a-415a-afce-0546b529f366" />
+  </Folder>
+</Solution>

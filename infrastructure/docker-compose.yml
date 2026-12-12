@@ -1,0 +1,32 @@
+name: moviestore-dev
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: moviestore-keycloak
+    ports:
+      - "8080:8080"
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME= ${KEYCLOAK_ADMIN_USERNAME}
+      - KC_BOOTSTRAP_ADMIN_PASSWORD= ${KEYCLOAK_ADMIN_PASSWORD}
+    command: start-dev
+    restart: unless-stopped
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+  
+  postgres:
+    image: postgres:18
+    container_name: moviestore-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moviestore
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  keycloak_data:
+  postgres_data:
