@@ -6,6 +6,7 @@ namespace MovieStore.Domain.Rules.Movies
 {
     public class MovieRules
     {
+        // Add domain level validation rules for create movie
         public static void ValidateCreation(CreateMovieInput request)
         {
             if (string.IsNullOrWhiteSpace(request.Title))
@@ -27,6 +28,7 @@ namespace MovieStore.Domain.Rules.Movies
                 throw new DomainException("Release year is out of range");
         }
 
+        // Add domain level validation rules for publish movie
         public static void ValidatePublish(Movie movie)
         {
             if (movie.IsPublished)
@@ -39,6 +41,7 @@ namespace MovieStore.Domain.Rules.Movies
                 throw new DomainException("At least one actor is requied to publish a movie");
         }
 
+        // Add domain level validation rules for unpublish movie
         public static void ValidateUnpublish(Movie movie)
         {
             if (!movie.IsPublished)
