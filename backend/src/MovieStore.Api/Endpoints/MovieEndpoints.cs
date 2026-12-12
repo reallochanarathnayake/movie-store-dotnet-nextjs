@@ -63,9 +63,11 @@ namespace MovieStore.Api.Endpoints
             var result = await sender.Send(
                 new CreateMovieCommand(request), cancellationToken);
 
+            // If any error occured, return structured error response
             if (result.IsError)
                 return result.Errors.ToFail();
 
+            // This will return the created movie with a strctured json
             return result.ToCreated(
                 $"/api/movies/{result.Value}",
                 "Movie created successfully.");

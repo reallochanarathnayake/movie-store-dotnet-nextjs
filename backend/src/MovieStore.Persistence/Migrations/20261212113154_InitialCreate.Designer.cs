@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MovieStore.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261204221846_Init")]
-    partial class Init
+    [Migration("20261212113154_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -115,6 +115,34 @@ namespace MovieStore.Persistence.Migrations
                     b.ToTable("movie_actors", (string)null);
                 });
 
+            modelBuilder.Entity("MovieStore.Domain.Entities.Movies.Genre", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("UrlSlug")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("url_slug");
+
+                    b.HasKey("Id")
+                        .HasName("pk_genres");
+
+                    b.HasIndex("UrlSlug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_genres_url_slug");
+
+                    b.ToTable("genres", (string)null);
+                });
+
             modelBuilder.Entity("MovieStore.Domain.Entities.Movies.Movie", b =>
                 {
                     b.Property<Guid>("Id")
@@ -125,6 +153,10 @@ namespace MovieStore.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
+
+                    b.Property<Guid>("GenreId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("genre_id");
 
                     b.Property<bool>("IsPublished")
                         .HasColumnType("boolean")
@@ -164,6 +196,9 @@ namespace MovieStore.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_movies");
+
+                    b.HasIndex("GenreId")
+                        .HasDatabaseName("ix_movies_genre_id");
 
                     b.HasIndex("UrlSlug")
                         .IsUnique()
@@ -283,6 +318,13 @@ namespace MovieStore.Persistence.Migrations
 
             modelBuilder.Entity("MovieStore.Domain.Entities.Movies.Movie", b =>
                 {
+                    b.HasOne("MovieStore.Domain.Entities.Movies.Genre", "Genre")
+                        .WithMany("Movies")
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_movies_genres_genre_id");
+
                     b.HasOne("MovieStore.Domain.Entities.Users.UserProfile", "User")
                         .WithMany("Movies")
                         .HasForeignKey("UserId")
@@ -290,12 +332,19 @@ namespace MovieStore.Persistence.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_movies_user_profiles_user_id");
 
+                    b.Navigation("Genre");
+
                     b.Navigation("User");
                 });
 
             modelBuilder.Entity("MovieStore.Domain.Entities.Actors.Actor", b =>
                 {
                     b.Navigation("MovieActors");
+                });
+
+            modelBuilder.Entity("MovieStore.Domain.Entities.Movies.Genre", b =>
+                {
+                    b.Navigation("Movies");
                 });
 
             modelBuilder.Entity("MovieStore.Domain.Entities.Movies.Movie", b =>

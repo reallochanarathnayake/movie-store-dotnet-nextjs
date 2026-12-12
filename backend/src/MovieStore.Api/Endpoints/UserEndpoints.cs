@@ -24,9 +24,12 @@ namespace MovieStore.Api.Endpoints
             CancellationToken cancellationToken)
         {
             var result = await sender.Send(new GetMyProfileQuery(), cancellationToken);
+
+            // If any error occured, return structured error response
             if (result.IsError)
                 return result.Errors.ToFail();
 
+            // Return user profile with 200 OK
             return Results.Ok(result.Value);
         }
     }

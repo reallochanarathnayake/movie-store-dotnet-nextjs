@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MovieStore.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -25,6 +25,19 @@ namespace MovieStore.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_actors", x => x.id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "genres",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    name = table.Column<string>(type: "character varying(80)", maxLength: 80, nullable: false),
+                    url_slug = table.Column<string>(type: "text", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_genres", x => x.id);
                 });
 
             migrationBuilder.CreateTable(
@@ -57,6 +70,7 @@ namespace MovieStore.Persistence.Migrations
                     title = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     url_slug = table.Column<string>(type: "character varying(220)", maxLength: 220, nullable: false),
                     user_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    genre_id = table.Column<Guid>(type: "uuid", nullable: false),
                     release_year = table.Column<int>(type: "integer", nullable: false),
                     runtime_minutes = table.Column<int>(type: "integer", nullable: false),
                     is_published = table.Column<bool>(type: "boolean", nullable: false),
@@ -67,6 +81,12 @@ namespace MovieStore.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_movies", x => x.id);
+                    table.ForeignKey(
+                        name: "fk_movies_genres_genre_id",
+                        column: x => x.genre_id,
+                        principalTable: "genres",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_movies_user_profiles_user_id",
                         column: x => x.user_id,
@@ -132,9 +152,20 @@ namespace MovieStore.Persistence.Migrations
                 column: "full_name");
 
             migrationBuilder.CreateIndex(
+                name: "ix_genres_url_slug",
+                table: "genres",
+                column: "url_slug",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "ix_movie_actors_movie_id_sort_order",
                 table: "movie_actors",
                 columns: new[] { "movie_id", "sort_order" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_movies_genre_id",
+                table: "movies",
+                column: "genre_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_movies_is_published_release_year",
@@ -172,6 +203,9 @@ namespace MovieStore.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "movies");
+
+            migrationBuilder.DropTable(
+                name: "genres");
 
             migrationBuilder.DropTable(
                 name: "user_profiles");
