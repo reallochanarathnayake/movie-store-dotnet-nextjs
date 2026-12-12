@@ -7,14 +7,14 @@ using MovieStore.Application.Features.Movies.Errors;
 namespace MovieStore.Application.Features.Movies.CQRS.Queries.GetMovieDetails
 {
     public class GetMovieDetailsQueryHandler(
-        IMovieRepository movieRepository)
+        IMovieReadRepository movieReadRepository)
         : IQueryHandler<GetMovieDetailsQuery, ErrorOr<MovieDetailsDto>>
     {
         public async ValueTask<ErrorOr<MovieDetailsDto>> Handle(
             GetMovieDetailsQuery query,
             CancellationToken cancellationToken)
         {
-            var movie = await movieRepository.GetDetailsBySlug(
+            var movie = await movieReadRepository.GetDetailsBySlug(
                 query.UrlOrSlug, cancellationToken);
 
             if (movie is null)

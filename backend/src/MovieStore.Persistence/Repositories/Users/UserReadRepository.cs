@@ -5,7 +5,7 @@ using MovieStore.Persistence.Data;
 
 namespace MovieStore.Persistence.Repositories.Users
 {
-    public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
+    public class UserReadRepository(ApplicationDbContext dbContext) : IUserReadRepository
     {
         public async Task<UserDto?> GetByIdAsync(Guid userId, CancellationToken cancellationToken)
         {

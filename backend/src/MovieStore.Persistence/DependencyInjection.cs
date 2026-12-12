@@ -29,7 +29,8 @@ namespace MovieStore.Persistence
             // in IServiceCollection roslve it and create new implementation instances
             // per each http request
             services.AddScoped<IMovieRepository, MovieRepository>();
-            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IMovieReadRepository, MovieReadRepository>();
+            services.AddScoped<IUserReadRepository, UserReadRepository>();
 
             return services;
         }

@@ -9,7 +9,7 @@ using MovieStore.Application.Features.Users.Errors;
 namespace MovieStore.Application.Features.Users.CQRS.Queries
 {
     public class GetMyProfileQueryHandler(
-        IUserRepository userRepository,
+        IUserReadRepository userReadRepository,
         ICurrentUser currentUser) : IQueryHandler<GetMyProfileQuery, ErrorOr<UserDto>>
     {
         public async ValueTask<ErrorOr<UserDto>> Handle(
@@ -21,7 +21,7 @@ namespace MovieStore.Application.Features.Users.CQRS.Queries
                 return CommonErrors.Unauthorized;
 
             // Get current user's profile
-            var profile = await userRepository
+            var profile = await userReadRepository
                 .GetByIdAsync(currentUser.UserId.Value, cancellationToken);
 
             // If no profile found, return not found error with status code 404

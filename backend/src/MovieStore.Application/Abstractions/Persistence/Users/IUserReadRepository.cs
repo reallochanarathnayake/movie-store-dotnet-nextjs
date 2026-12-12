@@ -2,7 +2,7 @@
 
 namespace MovieStore.Application.Abstractions.Persistence.Users
 {
-    public interface IUserRepository
+    public interface IUserReadRepository
     {
         Task<UserDto?> GetByIdAsync(
             Guid userId,
