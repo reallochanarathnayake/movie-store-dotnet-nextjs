@@ -13,13 +13,6 @@ export async function GET(
         
         const accessToken = session?.accessToken;
 
-        if (!accessToken) {
-            return NextResponse.json(
-                { message: "Unauthorized" },
-                { status: 401 }
-            );
-        }
-
         const response = await fetch(`${API_URL}/api/movies/${urlSlug}`, {
             method: "GET",
             headers: {

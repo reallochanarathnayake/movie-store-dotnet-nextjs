@@ -22,9 +22,7 @@ export const generateMetadata = async({ params }: MovieDetailsPageProps): Promis
 
 const MovieDetailsPage = async({ params }: MovieDetailsPageProps) => {
     const { urlSlug } = await params;
-    const { data, statusCode } = await getMovieDetails(urlSlug);
-
-    if (statusCode === 401) return <div>Unauthorized</div>
+    const { data } = await getMovieDetails(urlSlug);
 
     if (!data) return <div>Movie not found</div>
 

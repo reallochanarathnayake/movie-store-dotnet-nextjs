@@ -1,6 +1,4 @@
 import { auth, oidc } from "@/auth";
-import { getAuthTokens } from "@/lib/auth/get-auth-token";
-import { redirect } from "next/navigation";
 
 const AUTH_KEYCLOAK_ID = process.env.AUTH_KEYCLOAK_ID!;
 const AUTH_KEYCLOAK_SECRET = process.env.AUTH_KEYCLOAK_SECRET!;
