@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace MovieStore.Application.Features.Movies.CQRS.Command
+namespace MovieStore.Application.Features.Movies.CQRS.Commands.CreateMovie
 {
     public sealed class CreateMovieCommandValidator
         : AbstractValidator<CreateMovieCommand>

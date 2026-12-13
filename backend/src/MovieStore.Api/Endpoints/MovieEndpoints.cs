@@ -1,7 +1,7 @@
 ﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using MovieStore.Api.Extensions;
-using MovieStore.Application.Features.Movies.CQRS.Command;
+using MovieStore.Application.Features.Movies.CQRS.Commands.CreateMovie;
 using MovieStore.Application.Features.Movies.CQRS.Queries.GetMovieDetails;
 using MovieStore.Application.Features.Movies.CQRS.Queries.GetMovies;
 using MovieStore.Application.Features.Movies.Requests;
@@ -22,8 +22,7 @@ namespace MovieStore.Api.Endpoints
             group.MapGet("{idOrSlug}", GetMovieDetails);
 
             // Endpoint: POST api/movies
-            group.MapPost("/", CreateMovie)
-                .RequireAuthorization();
+            group.MapPost("/", CreateMovie);
 
             return group;
         }

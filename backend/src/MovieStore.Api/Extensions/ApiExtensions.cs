@@ -1,7 +1,6 @@
 ﻿using MovieStore.Api.ExceptionHandling;
 using MovieStore.Api.Identity;
 using MovieStore.Application.Abstractions.Identity;
-using MovieStore.Application.Common.Behaviors;
 
 namespace MovieStore.Api.Extensions
 {
@@ -24,7 +23,6 @@ namespace MovieStore.Api.Extensions
             {
                 // Mediator instance will be created per each HTTP request
                 options.ServiceLifetime = ServiceLifetime.Scoped;
-                options.PipelineBehaviors = [typeof(ValidationBehavior<,>)];
             });
 
             // Register global exception handler
